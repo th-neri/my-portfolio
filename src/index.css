@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fog: #f2f5fa;
+  --color-navy: #0b2545;
+  --color-cobalt: #2f4bff;
+  --color-sky: #cfe0ff;
+  --color-marigold: #f2b134;
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-fog);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-marigold);
+  }
+}
+
+@layer components {
+  /* Títulos: Bricolage Grotesque na largura condensada (eixo wdth) */
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 75%;
+    letter-spacing: -0.02em;
+  }
+
+  /* Única animação da página: entrada escalonada do topo */
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
